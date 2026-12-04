@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India Brake Systems &amp; Parts (HS 870830) — Interactive Export Business Model</title>
+<style>
+  :root{
+    --bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;
+    --navy:#0f172a;--blue:#1e3a8a;--blue-mid:#2563eb;--bluebg:#eff6ff;
+    --teal:#0d9488;--tealbg:#f0fdfa;--green:#15803d;--greenbg:#f0fdf4;
+    --amber:#b45309;--amberbg:#fffbeb;--red:#b91c1c;--redbg:#fef2f2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+  header{
+    background:linear-gradient(125deg,#0f172a 0%,#1e3a8a 60%,#1d4ed8 100%);
+    color:#fff;padding:26px max(4vw,20px);border-bottom:4px solid #0d9488;
+  }
+  .wrap{max-width:1280px;margin:auto}
+  .hero{display:grid;grid-template-columns:1.1fr 1.15fr;gap:24px;align-items:center}
+  .pill{display:inline-block;border-radius:99px;background:rgba(13,148,136,0.22);border:1px solid #2dd4bf;color:#99f6e4;padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  h1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}
+  h2{font-size:21px;margin:0 0 10px;color:var(--navy)}
+  h3{font-size:15.5px;margin:0 0 8px;color:var(--blue)}
+  .sub{color:#dbeafe;font-size:13.5px;margin:4px 0}
+  .summary{
+    background:#fff;color:var(--ink);border-radius:14px;padding:15px 16px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    box-shadow:0 12px 28px rgba(0,0,0,.22);
+  }
+  .metric{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--teal);border-radius:9px;padding:8px 10px}
+  .metric.blue{border-left-color:var(--blue-mid)}
+  .metric.amber{border-left-color:#d97706}
+  .metric span{display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;font-weight:700;letter-spacing:.03em}
+  .metric b{font-size:18px;color:var(--ink);display:block;margin-top:2px}
+  .metric .green{color:var(--green)}
+  .metric .red{color:var(--red)}
+
+  main{max-width:1280px;margin:20px auto;padding:0 18px 40px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+  .tabs button,.btn{
+    border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);
+    padding:9px 15px;font-weight:700;font-size:13px;cursor:pointer;transition:all .15s ease;
+  }
+  .tabs button:hover,.btn:hover{border-color:var(--blue-mid);color:var(--blue-mid)}
+  .tabs button.active,.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .panel{display:none}.panel.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px 19px;margin-bottom:15px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+  .tint{background:var(--bluebg);border-color:#93c5fd}
+  .good{background:var(--greenbg);border-color:#86efac}
+  .warn{background:var(--amberbg);border-color:#fcd34d}
+  .bad{background:var(--redbg);border-color:#fca5a5}
+  .big{font-size:28px;font-weight:800;color:var(--green);margin:4px 0}
+  .muted{color:var(--muted)}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  .result{font-size:21px;font-weight:800;color:var(--navy)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
+  .tag.pos{background:#dcfce7;color:var(--green)}
+  .tag.neg{background:#fee2e2;color:var(--red)}
+  .tag.neu{background:#e0f2fe;color:var(--blue)}
+  .tag.warn{background:#fef3c7;color:var(--amber)}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 9px;border-bottom:1px solid #e2e8f0;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{background:#f1f5f9;color:#334155;font-weight:700;font-size:12px}
+  tr.hl td{background:#dcfce7;font-weight:700;color:#14532d}
+  tr.hl-blue td{background:#e0f2fe;font-weight:700;color:#1e3a8a}
+  .scroll{overflow-x:auto}
+
+  .field{margin:10px 0}
+  .field label{display:flex;justify-content:space-between;font-weight:650;font-size:13px;margin-bottom:4px}
+  .field input,.field select{width:100%;padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  .field input[type=range]{padding:0;accent-color:var(--blue-mid)}
+  .control{display:grid;grid-template-columns:1fr 95px;gap:10px;align-items:center}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  .bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:8px}
+  .bar i{display:block;height:100%;background:var(--teal);transition:width .25s ease}
+  .check{display:flex;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+  .check input{width:16px;height:16px;accent-color:var(--teal)}
+  .footer{color:var(--muted);font-size:12px;padding:18px 0;border-top:1px solid var(--line);margin-top:14px}
+  @media(max-width:860px){.hero,.grid,.grid-3{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="pill">TRADE ANALYTICS · 6-STEP EXPORT BUSINESS MODEL</span>
+      <h1>India Brake Systems &amp; Parts<br>(HS 870830) Export Simulator</h1>
+      <p class="sub">Brakes, servo-brakes &amp; parts for motor vehicles • Reconciled across all 30 ITC Trade Map (2025) &amp; MacMap files. Adjust any weight, volume, cost, or FX assumption below to update the live business plan.</p>
+      <p class="sub" style="margin-top:8px;font-weight:700;color:#99f6e4;">Submission by Pilla Dinesh Sai Kumar - DM272062 | Section 1</p>
+    </div>
+    <div class="summary" aria-live="polite">
+      <div class="metric"><span>Recommended Market</span><b id="sMarket">United States</b></div>
+      <div class="metric blue"><span>Year-1 Volume</span><b id="sVol">80,000 units</b></div>
+      <div class="metric blue"><span>Year-1 Revenue</span><b id="sRevenue">$1,440,000</b></div>
+      <div class="metric"><span>Base-Case Profit</span><b class="green" id="sProfit">₹32,960,000</b></div>
+      <div class="metric amber"><span>Break-Even Volume</span><b id="sBE">21,353 units</b></div>
+      <div class="metric amber"><span>Worst-Case Profit</span><b id="sWorst">₹1,368,000</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" aria-label="Six export business model steps">
+    <button class="active" data-tab="product">1 · Product &amp; Code</button>
+    <button data-tab="edge">2 · India’s Edge</button>
+    <button data-tab="market">3 · Market Choice (5 Markets)</button>
+    <button data-tab="volume">4 · Capacity &amp; Volume</button>
+    <button data-tab="money">5 · Unit Economics &amp; Stress</button>
+    <button data-tab="access">6 · Tariffs, NTMs &amp; Readiness</button>
+  </nav>
+
+  <!-- STEP 1: PRODUCT & CODE -->
+  <section class="panel active" id="product">
+    <h2>1. Product Definition &amp; HS 870830 Classification</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="pill" style="background:#dbeafe;color:#1e3a8a;border:none">HS6: 870830 · MOTOR VEHICLE BRAKE SYSTEMS</span>
+        <h3 style="margin-top:8px">Brakes, Servo-Brakes &amp; Parts Thereof</h3>
+        <p><strong>HS 870830</strong> covers mounted brake linings, disc brake pads, brake rotors/drums, hydraulic/pneumatic calipers, master cylinders, and vacuum/air servo-brakes for passenger vehicles, tractors, and commercial trucks.</p>
+        <p><strong>Indian 8-Digit ITC-HS Mapping:</strong> Confirm exact 8-digit tariff line prior to customs filing (e.g., <code>87083000</code> for brakes and servo-brakes and parts thereof in India's ITC-HS schedule).</p>
+        <p class="note"><strong>Dataset Scope:</strong> Grounded in 30 verified ITC Trade Map files (2016–2025 historical series and 2025 ranking extracts).</p>
+      </div>
+      <div class="card tint">
+        <h3>India’s 2025 Export Position (Verified Trade Map)</h3>
+        <div class="big">$831.252m</div>
+        <p><strong>2025 Exporter Ranking Extract:</strong> India ranks <strong>#12 globally</strong> with a <strong>2.08%</strong> world export share ($831.252m out of $40,035.505m global exports) and <strong>+9.0%</strong> 5-year value growth (vs. +5.0% world average).</p>
+        <p><strong>2016–2025 Historical Time-Series Extract:</strong> Reports India's 2025 exports at <strong>$826.221m</strong> (post-2020 doubling from $413.922m in 2020, a <strong>+14.8%</strong> post-2020 CAGR).</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>India Exports Trajectory (2016–2025, USD Million)</h3>
+        <svg id="chartIndia" viewBox="0 0 540 235" width="100%" height="225"></svg>
+        <p class="note">Visualized from “India’s exports to world by importer (HS 870830)”, annual series 2016–2025.</p>
+      </div>
+      <div class="card">
+        <h3>Annual Export Data Table (2016–2025)</h3>
+        <div class="scroll"><table id="trendTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: INDIA'S EDGE -->
+  <section class="panel" id="edge">
+    <h2>2. Does India Have a Competitive Edge?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Interactive Revealed Comparative Advantage (RCA)</h3>
+        <p>Formula: <code>(India HS 870830 Exports ÷ World HS 870830 Exports) ÷ (India Total Exports ÷ World Total Exports)</code></p>
+        <div class="grid" style="gap:10px">
+          <div class="field"><label>India HS 870830 Exports ($m)</label><input id="indiaProd" type="number" value="831.252" step="0.001"></div>
+          <div class="field"><label>World HS 870830 Exports ($m)</label><input id="worldProd" type="number" value="40035.505" step="0.001"></div>
+          <div class="field"><label>India All-Product Exports ($m)</label><input id="indiaAll" type="number" value="446551.641" step="0.001"></div>
+          <div class="field"><label>World All-Product Exports ($m)</label><input id="worldAll" type="number" value="25470867.151" step="0.001"></div>
+        </div>
+        <div class="result" id="rcaResult" style="margin-top:8px">RCA = 1.184</div>
+        <p class="note">RCA &gt; 1.0 confirms India possesses a statistically revealed comparative advantage in brake systems and components.</p>
+      </div>
+
+      <div class="card good">
+        <h3>Trade Balance, Unit Value &amp; Import Structure</h3>
+        <p>India 2025 Exports (HS 870830): <strong>$831.252m</strong></p>
+        <p>India 2025 Imports (HS 870830): <strong>$392.046m</strong></p>
+        <p id="balance" class="result">Net Trade Surplus = +$439.206m</p>
+        <p><strong>Weighted Export Unit Value:</strong> <strong>$3,562.31 / Ton</strong> across Ton-reporting partners—bridging China's low-cost castings ($2,968/t) and European/Mexican Tier-1 assemblies ($5,407–$8,284/t).</p>
+        <p class="note">India's $392.05m imports are concentrated in China ($114.74m), Japan ($69.47m), and South Korea ($48.85m) for specialized electronic ABS/ESC modules.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Top Rival Exporters vs. India (2025)</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Rank</th><th>Exporter</th><th>2025 Exports ($m)</th><th>World Share</th><th>5Y Growth</th><th>Avg. Unit Value</th></tr></thead>
+            <tbody>
+              <tr><td>#1</td><td>China</td><td>8,743.570</td><td>21.84%</td><td>+8.0%</td><td>$2,968 / t</td></tr>
+              <tr><td>#2</td><td>Germany</td><td>5,205.999</td><td>13.00%</td><td>+3.0%</td><td>$7,854 / t</td></tr>
+              <tr><td>#3</td><td>Mexico</td><td>4,611.803</td><td>11.52%</td><td>+7.0%</td><td>$8,284 / t</td></tr>
+              <tr><td>#4</td><td>Poland</td><td>2,704.560</td><td>6.76%</td><td>+13.0%</td><td>$5,407 / t</td></tr>
+              <tr><td>#5</td><td>Italy</td><td>2,502.110</td><td>6.25%</td><td>+4.0%</td><td>$7,050 / t</td></tr>
+              <tr class="hl-blue"><td>#12</td><td>India (Target)</td><td>831.252</td><td>2.08%</td><td>+9.0%</td><td>$3,562 / t</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>US Import Shift: Mexico Nearshoring vs. China (2016–2025)</h3>
+        <svg id="chartNearshore" viewBox="0 0 540 225" width="100%" height="215"></svg>
+        <p class="note">China's US exports fell −25% from their 2022 peak ($2,285.7m → $1,717.8m) under Section 301 tariffs, creating a direct China+1 window for India.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: MARKET CHOICE -->
+  <section class="panel" id="market">
+    <h2>3. Where Should India Enter First? (Top 5 Global Importers)</h2>
+    <p class="muted">Shortlist of the world's top 5 importing markets (combined $17.64B imports; 44.8% of world demand). Adjust weights or toggle Direct vs. Mirror trade lenses below.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Adjust Market-Selection Weights</h3>
+        <div class="field"><label>Import Market Size (2025) <output id="wSizeOut">35%</output></label><input id="wSize" type="range" min="0" max="100" value="35"></div>
+        <div class="field"><label>5-Year Import Growth (2020–25 CAGR) <output id="wGrowthOut">25%</output></label><input id="wGrowth" type="range" min="0" max="100" value="25"></div>
+        <div class="field"><label>India’s Existing Market Share <output id="wIndiaOut">20%</output></label><input id="wIndia" type="range" min="0" max="100" value="20"></div>
+        <div class="field"><label>Tariff &amp; Market Access Advantage <output id="wAccessOut">20%</output></label><input id="wAccess" type="range" min="0" max="100" value="20"></div>
+        <div class="row">
+          <button class="btn" id="presetBalanced">Balanced (35/25/20/20)</button>
+          <button class="btn" id="presetGrowth">Growth-Focused (20/45/20/15)</button>
+          <button class="btn" id="presetSize">Size-Focused (55/15/15/15)</button>
+        </div>
+        <p class="note"><strong>Note on Unit Values:</strong> USA reports in <code>USD/unit</code> ($8.89 world vs. $4.31 India); Germany, Mexico, Poland, and France report in <code>USD/tonne</code>. Compare unit values strictly within each market.</p>
+      </div>
+
+      <div class="card good">
+        <h3>Current Leading Market</h3>
+        <div class="big" id="marketWinner">United States</div>
+        <p id="winnerScore">Weighted score: —</p>
+        <div id="marketBars"></div>
+        <h3 style="margin-top:10px">Preset Robustness Check</h3>
+        <div id="robustness" class="note"></div>
+      </div>
+    </div>
+
+    <div class="card scroll">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <h3 style="margin:0">Five-Market Evidence, Mirror Reconciliation &amp; Scorecard</h3>
+        <div class="row" style="margin:0">
+          <span class="note" style="margin:0">Trade Lens:</span>
+          <button class="btn primary" id="lensBoth" onclick="setLens('both')">Reconciled (Direct + Mirror)</button>
+          <button class="btn" id="lensMirror" onclick="setLens('mirror')">Mirror Imports Only</button>
+          <button class="btn" id="lensDirect" onclick="setLens('direct')">India Direct Only</button>
+        </div>
+      </div>
+      <table id="marketTable"></table>
+      <p class="note"><strong>Mirror Hub Discovery:</strong> Mexico ($78.06m mirror vs. $31.39m direct = 2.49×), Poland ($40.07m vs. $23.22m), and France ($40.22m vs. $17.01m) confirm substantial re-exports of Indian brake components via US border hubs (Laredo) and EU ports (Rotterdam/Antwerp).</p>
+    </div>
+  </section>
+
+  <!-- STEP 4: CAPACITY & VOLUME -->
+  <section class="panel" id="volume">
+    <h2>4. How Much Can We Export in Year 1?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Bottom-Up Export Capacity &amp; Pricing Model</h3>
+        <div class="field">
+          <label>Units / Kits Shipped per Week</label>
+          <div class="control"><input id="unitsWeek" type="range" min="100" max="20000" step="100" value="2000"><input id="unitsWeekN" type="number" value="2000"></div>
+        </div>
+        <div class="field">
+          <label>Active Production &amp; Shipping Weeks / Year</label>
+          <div class="control"><input id="weeks" type="range" min="4" max="52" value="40"><input id="weeksN" type="number" value="40"></div>
+        </div>
+        <div class="field">
+          <label>FOB Export Price per Unit / Kit (USD)</label>
+          <input id="price" type="number" value="18" min="1" step="0.5">
+        </div>
+        <p>Planned Annual Volume: <b class="result" id="volumeOut">80,000 units</b></p>
+        <p>Planned Year-1 Revenue: <b class="result" id="revenueOut">$1,440,000</b></p>
+      </div>
+
+      <div class="card tint">
+        <h3>Top-Down Target Market Sanity Check</h3>
+        <p>Selected Priority Market: <b id="volMarketName">United States</b></p>
+        <p>2025 Market Total Imports: <b id="targetImports">$6,905.564m</b></p>
+        <div class="field">
+          <label>Target Share of Destination Imports (%)</label>
+          <input id="targetShare" type="number" value="0.02" min="0.001" max="5" step="0.005">
+        </div>
+        <p>Implied Revenue Ceiling at Target Share: <b class="result" id="topDown">$1,381,113</b></p>
+        <p id="volumeCheck" class="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: MONEY & RISK -->
+  <section class="panel" id="money">
+    <h2>5. Unit Economics, Break-Even &amp; Downside Stress Tests</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Editable Factory &amp; Export Cost Inputs</h3>
+        <div class="field"><label>Variable Manufacturing &amp; Packing Cost / Unit (INR)</label><input id="costUnit" type="number" value="950" min="0" step="10"></div>
+        <div class="field"><label>Annual Fixed Overheads, Tooling &amp; Certification (INR)</label><input id="fixedCost" type="number" value="12000000" min="0" step="100000"></div>
+        <div class="field"><label>Exchange Rate (INR per USD)</label><input id="fx" type="number" value="84" min="50" max="120" step="0.5"></div>
+        <p class="note">Note: Cost and FX assumptions are editable planning inputs separated from observed ITC Trade Map data. Update them with live foundry/machining quotes.</p>
+      </div>
+
+      <div class="card good">
+        <h3>Live Financial Summary (INR &amp; USD)</h3>
+        <p>Year-1 Export Revenue (USD): <b id="finRevenue">$1,440,000</b></p>
+        <p>Year-1 Export Revenue (INR): <b id="revenueINR">₹120,960,000</b></p>
+        <p>Unit Contribution Margin: <b id="contribution">₹562 / unit</b></p>
+        <p>Base-Case Operating Profit: <b class="result" id="profit">₹32,960,000</b></p>
+        <p>Break-Even Volume: <b id="breakEven">21,353 units</b></p>
+      </div>
+    </div>
+
+    <div class="card scroll">
+      <h3>Downside Scenario &amp; Stress-Test Matrix</h3>
+      <table id="stressTable"></table>
+      <p class="note">Stress scenarios dynamically recalculate from your live volume, FOB price, cost, and FX assumptions above.</p>
+    </div>
+  </section>
+
+  <!-- STEP 6: MARKET ACCESS & READINESS -->
+  <section class="panel" id="access">
+    <h2>6. Market Access, Tariffs, NTMs &amp; Execution Readiness</h2>
+    <div class="row" style="margin-bottom:14px">
+      <span class="note" style="margin:0;font-weight:700">Inspect Country Access Profile:</span>
+      <button class="btn primary" data-country="USA">1. United States</button>
+      <button class="btn" data-country="MEX">2. Mexico</button>
+      <button class="btn" data-country="POL">3. Poland</button>
+      <button class="btn" data-country="DEU">4. Germany</button>
+      <button class="btn" data-country="FRA">5. France</button>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="accessCard">
+        <h3 id="accessTitle">United States · India as Exporter</h3>
+        <div id="accessBody"></div>
+      </div>
+
+      <div class="card">
+        <h3>Interactive Export Readiness Checklist</h3>
+        <div class="check"><input type="checkbox" class="ready"><label>8-digit ITC-HS code (87083000) &amp; buyer tariff line verified</label></div>
+        <div class="check"><input type="checkbox" class="ready"><label>Mandatory homologation (FMVSS / UN ECE R90 / NOM-119) confirmed</label></div>
+        <div class="check"><input type="checkbox" class="ready"><label>IATF 16949 &amp; PPAP Level 3 documentation package prepared</label></div>
+        <div class="check"><input type="checkbox" class="ready"><label>EU CBAM embedded-carbon data / US origin rules validated</label></div>
+        <div class="check"><input type="checkbox" class="ready"><label>3PL bonded warehouse / port routing (JNPT/Chennai) quoted</label></div>
+        <div class="check"><input type="checkbox" class="ready"><label>Product liability insurance &amp; LC/credit terms finalized</label></div>
+        <p style="margin-top:10px">Current Launch Readiness: <b id="readiness">0%</b></p>
+        <div class="bar"><i id="readyBar" style="width:0%"></i></div>
+      </div>
+    </div>
+
+    <div class="card scroll">
+      <h3>Five-Market Tariff &amp; Regulatory Comparison Matrix</h3>
+      <table>
+        <thead>
+          <tr><th>Target Market</th><th>India Applied Tariff</th><th>Rival Tariff Benchmark</th><th>Net Tariff Position</th><th>Key Technical &amp; Regulatory Measures</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl-blue"><td>United States</td><td>2.5% MFN (GSP lapsed)</td><td>China: 27.5% (Sec. 301) • Mexico: 0%</td><td><span class="tag pos">+25.0% vs. China</span></td><td>FMVSS 105/121/135, DOT marking, IATF 16949 (17 NTM measures)</td></tr>
+          <tr><td>Mexico</td><td>0% PROSEC / 0–5% MFN</td><td>USA: 0% (USMCA) • China: 10–15%</td><td><span class="tag pos">+10–15% vs. China</span></td><td>NOM-119-SCFI, PROSEC OEM registration, USMCA 75% RVC</td></tr>
+          <tr><td>Poland</td><td>4.5% MFN (EU Common)</td><td>EU Peers: 0% • China: 4.5% MFN</td><td><span class="tag neu">Neutral vs. China</span></td><td>UN ECE R90, ISO 14001, EU CBAM iron/steel reporting</td></tr>
+          <tr><td>Germany</td><td>4.5% MFN (EU Common)</td><td>EU Peers: 0% • China: 4.5% MFN</td><td><span class="tag neu">Neutral vs. China</span></td><td>UN ECE R13/R90, REACH, EU CBAM, Tier-1 OEM PPAP (36 NTMs)</td></tr>
+          <tr><td>France</td><td>4.5% MFN (EU Common)</td><td>EU Peers: 0% • China: 4.5% MFN</td><td><span class="tag neu">Neutral vs. China</span></td><td>UN ECE R90, REACH, EU CBAM, direct Le Havre port routing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer">
+    <strong>Data Governance &amp; Reconciliation Note:</strong> Verified against all 30 ITC Trade Map Excel files (2016–2025 annual series and 2025 ranking tables) for HS 870830 and all-product totals, combined with MacMap tariff and NTM observations. Ranking extracts report India 2025 exports at $831.252m (world: $40,035.505m), whereas historical time-series extracts report $826.221m due to partner reporting cutoffs. Factory cost, FX, and Year-1 volume inputs are editable simulation assumptions.
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d=0) => Number(n).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d});
+const usd = (n, d=0) => '$' + fmt(n, d);
+const inr = (n, d=0) => '₹' + fmt(n, d);
+
+// 1. Verified 5-Market Dataset from the 30 Trade Map Files
+const markets = [
+  { name:'United States', imp:6905.564, old:5048.217, indiaDir:423.878, indiaMir:452.436, share:6.552, accessScore:4.8, uv:8.89, indiaUV:4.31, uvUnit:'USD/unit', chnShare:'21.30% (−6.0% 5Y)' },
+  { name:'Germany',       imp:4736.241, old:3046.349, indiaDir:64.513,  indiaMir:62.567,  share:1.321, accessScore:3.0, uv:5195, indiaUV:5289, uvUnit:'USD/tonne', chnShare:'13.88% (+7.0% 5Y)' },
+  { name:'Mexico',        imp:2867.585, old:1866.639, indiaDir:31.392,  indiaMir:78.059,  share:2.722, accessScore:4.2, uv:8870, indiaUV:8870, uvUnit:'USD/tonne', chnShare:'23.68% (+6.0% 5Y)' },
+  { name:'Poland',        imp:1596.414, old:870.406,  indiaDir:23.219,  indiaMir:40.067,  share:2.510, accessScore:3.0, uv:4985, indiaUV:4782, uvUnit:'USD/tonne', chnShare:'23.54% (+15.0% 5Y)' },
+  { name:'France',        imp:1539.012, old:1146.187, indiaDir:17.008,  indiaMir:40.223,  share:2.614, accessScore:3.0, uv:5703, indiaUV:3703, uvUnit:'USD/tonne', chnShare:'10.59% (+10.0% 5Y)' }
+];
+
+let chosen = 'United States';
+let tradeLens = 'both';
+
+// Navigation
+document.querySelectorAll('.tabs button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+  };
+});
+
+// Charts
+function renderCharts() {
+  const years = ['16','17','18','19','20','21','22','23','24','25'];
+  const vals = [459.630, 411.666, 489.958, 491.812, 413.922, 611.822, 697.614, 746.995, 852.734, 826.221];
+  let h1 = '';
+  for (let g = 0; g <= 1000; g += 250) {
+    const y = 200 - (g / 1000) * 170;
+    h1 += `<line x1="45" y1="${y}" x2="525" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    h1 += `<text x="39" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">$${g}</text>`;
+  }
+  let pts = [];
+  vals.forEach((v, i) => {
+    const x = 56 + i * 47;
+    const h = (v / 1000) * 170;
+    const y = 200 - h;
+    const col = i < 5 ? '#94a3b8' : (i < 9 ? '#2563eb' : '#0d9488');
+    h1 += `<rect x="${x}" y="${y}" width="28" height="${h}" rx="3" fill="${col}"/>`;
+    h1 += `<text x="${x+14}" y="${y-5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${Math.round(v)}</text>`;
+    h1 += `<text x="${x+14}" y="218" text-anchor="middle" font-size="10" fill="#475569">'${years[i]}</text>`;
+    pts.push(`${x+14},${y}`);
+  });
+  h1 += `<polyline fill="none" stroke="#d97706" stroke-width="2.2" points="${pts.join(' ')}"/>`;
+  $('chartIndia').innerHTML = h1;
+
+  // Nearshoring chart
+  const mex = [1853.9, 2063.3, 2482.6, 2769.5, 2578.3, 3229.7, 3888.8, 4220.9, 4327.5, 4377.9];
+  const chn = [1610.1, 1716.0, 2044.5, 1771.0, 1598.7, 1883.8, 2285.7, 1938.8, 2032.8, 1717.8];
+  const minV = 1000, maxV = 4800;
+  let h2 = '';
+  for (let g = 1000; g <= 4500; g += 1000) {
+    const y = 195 - ((g - minV) / (maxV - minV)) * 165;
+    h2 += `<line x1="48" y1="${y}" x2="525" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    h2 += `<text x="42" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">$${(g/1000).toFixed(1)}B</text>`;
+  }
+  let mPts = [], cPts = [];
+  years.forEach((yr, i) => {
+    const x = 62 + i * 50;
+    const ym = 195 - ((mex[i] - minV) / (maxV - minV)) * 165;
+    const yc = 195 - ((chn[i] - minV) / (maxV - minV)) * 165;
+    mPts.push(`${x},${ym}`); cPts.push(`${x},${yc}`);
+    h2 += `<text x="${x}" y="213" text-anchor="middle" font-size="10" fill="#475569">'${yr}</text>`;
+  });
+  h2 += `<polyline fill="none" stroke="#15803d" stroke-width="2.6" points="${mPts.join(' ')}"/>`;
+  h2 += `<polyline fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,4" points="${cPts.join(' ')}"/>`;
+  mPts.forEach(p => { const [x,y]=p.split(','); h2 += `<circle cx="${x}" cy="${y}" r="3.5" fill="#15803d"/>`; });
+  cPts.forEach(p => { const [x,y]=p.split(','); h2 += `<circle cx="${x}" cy="${y}" r="3.5" fill="#b91c1c"/>`; });
+  h2 += `<text x="415" y="28" font-size="10.5" font-weight="700" fill="#15803d">Mexico → USA ($4.38B)</text>`;
+  h2 += `<text x="415" y="148" font-size="10.5" font-weight="700" fill="#b91c1c">China → USA ($1.72B)</text>`;
+  $('chartNearshore').innerHTML = h2;
+
+  // Trend table
+  $('trendTable').innerHTML = '<thead><tr><th>Year</th><th>India Exports ($m)</th><th>YoY Change</th></tr></thead><tbody>' +
+    vals.map((v, i) => {
+      const yoy = i === 0 ? '—' : (((v / vals[i-1]) - 1) * 100).toFixed(1) + '%';
+      return `<tr><td>${2016 + i}</td><td>$${fmt(v, 3)}m</td><td>${yoy}</td></tr>`;
+    }).join('') + '</tbody>';
+}
+
+function setLens(mode) {
+  tradeLens = mode;
+  ['lensBoth', 'lensMirror', 'lensDirect'].forEach(id => $(id).classList.remove('primary'));
+  if (mode === 'both') $('lensBoth').classList.add('primary');
+  if (mode === 'mirror') $('lensMirror').classList.add('primary');
+  if (mode === 'direct') $('lensDirect').classList.add('primary');
+  scoreMarkets();
+}
+
+function scoreMarkets() {
+  const w = ['Size', 'Growth', 'India', 'Access'].map(k => +$('w' + k).value);
+  const sum = w.reduce((a, b) => a + b, 0) || 1;
+  const maxI = Math.max(...markets.map(m => m.imp));
+  const cagrList = markets.map(m => (m.imp / m.old) ** 0.2 - 1);
+  const minG = Math.min(...cagrList), maxG = Math.max(...cagrList);
+  const maxS = Math.max(...markets.map(m => m.share));
+
+  const ranked = markets.map(m => {
+    const g = (m.imp / m.old) ** 0.2 - 1;
+    const sc = [
+      (m.imp / maxI) * 5,
+      ((g - minG) / (maxG - minG || 1)) * 5,
+      (m.share / (maxS || 1)) * 5,
+      m.accessScore
+    ];
+    const total = sc.reduce((acc, val, idx) => acc + (val * w[idx]) / sum, 0);
+    return { ...m, g, sc, total };
+  }).sort((a, b) => b.total - a.total);
+
+  chosen = ranked[0].name;
+  $('marketWinner').textContent = chosen;
+  $('winnerScore').textContent = `Weighted score: ${ranked[0].total.toFixed(2)} / 5.00`;
+  $('sMarket').textContent = chosen;
+  $('volMarketName').textContent = chosen;
+  $('targetImports').textContent = usd(ranked[0].imp, 3) + 'm';
+
+  $('marketBars').innerHTML = ranked.map(r =>
+    `<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:650"><span>${r.name}</span><span>${r.total.toFixed(2)} / 5</span></div>` +
+    `<div class="bar"><i style="width:${(r.total / 5) * 100}%"></i></div>`
+  ).join('');
+
+  let th = `<thead><tr><th>Market</th><th>2025 Imports ($m)</th><th>2020–25 CAGR</th>`;
+  if (tradeLens !== 'mirror') th += `<th>India Direct ($m)</th>`;
+  if (tradeLens !== 'direct') th += `<th>India Mirror ($m)</th><th>India Share</th>`;
+  th += `<th>World / India UV</th><th>China Share</th><th>Score</th></tr></thead>`;
+
+  let tb = '<tbody>' + ranked.map((r, idx) => {
+    let row = `<tr class="${idx === 0 ? 'hl' : ''}"><td>${r.name}</td><td>${fmt(r.imp, 1)}</td><td>+${(r.g * 100).toFixed(2)}%</td>`;
+    if (tradeLens !== 'mirror') row += `<td>${fmt(r.indiaDir, 2)}</td>`;
+    if (tradeLens !== 'direct') row += `<td>${fmt(r.indiaMir, 2)}</td><td>${r.share.toFixed(2)}%</td>`;
+    row += `<td>${fmt(r.uv, r.uvUnit === 'USD/unit' ? 2 : 0)} / ${fmt(r.indiaUV, r.uvUnit === 'USD/unit' ? 2 : 0)} ${r.uvUnit}</td>`;
+    row += `<td>${r.chnShare}</td><td><b>${r.total.toFixed(2)}</b></td></tr>`;
+    return row;
+  }).join('') + '</tbody>';
+
+  $('marketTable').innerHTML = th + tb;
+
+  const presets = [
+    ['Balanced (35/25/20/20)', [35, 25, 20, 20]],
+    ['Growth-Focused (20/45/20/15)', [20, 45, 20, 15]],
+    ['Size-Focused (55/15/15/15)', [55, 15, 15, 15]]
+  ];
+  $('robustness').innerHTML = presets.map(([label, ww]) => {
+    const z = ww.reduce((a, b) => a + b, 0);
+    const top = markets.map(m => {
+      const g = (m.imp / m.old) ** 0.2 - 1;
+      const vals = [(m.imp / maxI) * 5, ((g - minG) / (maxG - minG || 1)) * 5, (m.share / (maxS || 1)) * 5, m.accessScore];
+      return { name: m.name, score: vals.reduce((a, v, i) => a + (v * ww[i]) / z, 0) };
+    }).sort((a, b) => b.score - a.score)[0];
+    return `<div><strong>${label}:</strong> ${top.name} (${top.score.toFixed(2)} / 5)</div>`;
+  }).join('');
+
+  calc();
+}
+
+['Size', 'Growth', 'India', 'Access'].forEach(k => {
+  $('w' + k).oninput = () => {
+    $('w' + k + 'Out').textContent = $('w' + k).value + '%';
+    scoreMarkets();
+  };
+});
+function setW(arr) {
+  ['Size', 'Growth', 'India', 'Access'].forEach((k, i) => {
+    $('w' + k).value = arr[i];
+    $('w' + k + 'Out').textContent = arr[i] + '%';
+  });
+  scoreMarkets();
+}
+$('presetBalanced').onclick = () => setW([35, 25, 20, 20]);
+$('presetGrowth').onclick = () => setW([20, 45, 20, 15]);
+$('presetSize').onclick = () => setW([55, 15, 15, 15]);
+
+// Capacity, Financials & Stress Tests
+function calc() {
+  const v = +$('unitsWeek').value * +$('weeks').value;
+  const p = +$('price').value;
+  const c = +$('costUnit').value;
+  const fx = +$('fx').value;
+  const f = +$('fixedCost').value;
+
+  const rev = v * p;
+  const revInr = rev * fx;
+  const margin = p * fx - c;
+  const profit = v * margin - f;
+  const be = margin > 0 ? Math.ceil(f / margin) : Infinity;
+
+  const scenarios = [
+    ['Base Case (Planned)', v, p, c],
+    ['Scenario A: Price −10%, Volume −15%', v * 0.85, p * 0.90, c],
+    ['Scenario B: Variable Cost +15%, Volume −20%', v * 0.80, p, c * 1.15],
+    ['Scenario C (Severe): Price −15%, Vol −30%, Cost +20%', v * 0.70, p * 0.85, c * 1.20]
+  ];
+  const stressRows = scenarios.map(([name, q, pr, co]) => {
+    const prof = q * (pr * fx - co) - f;
+    return { name, q, prof };
+  });
+
+  $('volumeOut').textContent = fmt(v) + ' units';
+  $('revenueOut').textContent = usd(rev);
+  $('finRevenue').textContent = usd(rev);
+  $('revenueINR').textContent = inr(revInr);
+  $('contribution').textContent = inr(margin) + ' / unit';
+  $('profit').textContent = inr(profit);
+  $('profit').style.color = profit < 0 ? '#b91c1c' : '#15803d';
+  $('breakEven').textContent = isFinite(be) ? fmt(be) + ' units' : 'Unreachable';
+
+  $('stressTable').innerHTML = '<thead><tr><th>Stress Scenario</th><th>Annual Volume</th><th>Operating Profit (INR)</th><th>Status</th></tr></thead><tbody>' +
+    stressRows.map(x => `<tr>
+      <td>${x.name}</td>
+      <td>${fmt(x.q)} units</td>
+      <td style="font-weight:700;color:${x.prof < 0 ? '#b91c1c' : '#15803d'}">${inr(x.prof)}</td>
+      <td><span class="tag ${x.prof >= 0 ? 'pos' : 'neg'}">${x.prof >= 0 ? 'Profitable' : 'Loss'}</span></td>
+    </tr>`).join('') + '</tbody>';
+
+  const worst = Math.min(...stressRows.map(x => x.prof));
+  $('sVol').textContent = fmt(v) + ' units';
+  $('sRevenue').textContent = usd(rev);
+  $('sProfit').textContent = inr(profit);
+  $('sProfit').className = profit >= 0 ? 'green' : 'red';
+  $('sBE').textContent = isFinite(be) ? fmt(be) + ' units' : '—';
+  $('sWorst').textContent = inr(worst);
+  $('sWorst').className = worst >= 0 ? 'green' : 'red';
+
+  const m = markets.find(x => x.name === chosen) || markets[0];
+  const share = +$('targetShare').value / 100;
+  const td = m.imp * 1e6 * share;
+  $('topDown').textContent = usd(td);
+  $('volumeCheck').textContent = `Bottom-up Year-1 revenue (${usd(rev)}) is ${rev <= td ? 'within' : 'above'} the top-down ceiling (${usd(td)}) at ${$('targetShare').value}% assumed share of ${chosen}'s imports.`;
+}
+
+['unitsWeek', 'weeks'].forEach(id => {
+  $(id).oninput = () => { $(id + 'N').value = $(id).value; calc(); };
+  $(id + 'N').oninput = () => { $(id).value = $(id + 'N').value; calc(); };
+});
+['price', 'costUnit', 'fixedCost', 'fx', 'targetShare'].forEach(id => $(id).oninput = calc);
+
+// RCA Live Calculator
+['indiaProd', 'worldProd', 'indiaAll', 'worldAll'].forEach(id => {
+  $(id).oninput = () => {
+    const a = +$('indiaProd').value, b = +$('worldProd').value, c = +$('indiaAll').value, d = +$('worldAll').value;
+    const rca = (a / b) / (c / d);
+    $('rcaResult').textContent = `RCA = ${rca.toFixed(3)} ${rca > 1 ? '· Revealed Comparative Advantage' : '· Below Parity'}`;
+  };
+});
+
+// Country Access Switcher
+const accessProfiles = {
+  USA: {
+    title: '1. United States · India as Exporter ($423.88m Direct / $452.44m Mirror)',
+    html: `<p><strong>Applied Tariff:</strong> 2.5% MFN (GSP lapsed) vs. <strong>China 27.5%</strong> (2.5% MFN + 25% Section 301 punitive duty) and <strong>Mexico 0%</strong> (USMCA).</p>
+           <p><strong>Mandatory Standards:</strong> FMVSS 105 / 121 / 135, DOT markings on hydraulic hoses/assemblies, IATF 16949, and NHTSA manufacturer registration (17 regulatory NTM measures).</p>
+           <p><strong>Entry Playbook:</strong> Target US aftermarket distributors (OES/IAM) seeking Section 301 tariff relief via a Midwest 3PL bonded warehouse.</p>`
+  },
+  MEX: {
+    title: '2. Mexico · India as Exporter ($31.39m Direct / $78.06m Mirror)',
+    html: `<p><strong>Applied Tariff:</strong> 0% under <strong>PROSEC</strong> (Sectoral Promotion Program for automotive OEM assembly) or 0–5% MFN vs. <strong>China 10–15%</strong> recent tariff hike.</p>
+           <p><strong>Mandatory Standards:</strong> NOM-119-SCFI-2000 (brake linings), IATF 16949, and USMCA 75% Regional Value Content (RVC) rules for downstream US vehicle export.</p>
+           <p><strong>Entry Playbook:</strong> Bypass US border re-exporters (2.49× mirror gap) via direct PROSEC contracts in Monterrey &amp; Bajío.</p>`
+  },
+  POL: {
+    title: '3. Poland · India as Exporter ($23.22m Direct / $40.07m Mirror)',
+    html: `<p><strong>Applied Tariff:</strong> 4.5% EU Common External Tariff (same as China; EU internal peers at 0%).</p>
+           <p><strong>Mandatory Standards:</strong> UN ECE Regulation 90 (replacement brake linings/discs), ISO 14001, and EU CBAM embedded-carbon declarations for cast iron/steel.</p>
+           <p><strong>Entry Playbook:</strong> Supply CNC-machined caliper housings and rotor blanks directly to Tier-1 brake assembly plants in Silesia/Lower Silesia (+12.9% market CAGR).</p>`
+  },
+  DEU: {
+    title: '4. Germany · India as Exporter ($64.51m Direct / $62.57m Mirror)',
+    html: `<p><strong>Applied Tariff:</strong> 4.5% EU Common External Tariff (EU–India FTA negotiations ongoing; 36 regulatory NTM measures).</p>
+           <p><strong>Mandatory Standards:</strong> UN ECE R13 / R90, REACH chemical compliance, EU CBAM reporting, and strict German VDA 6.3 / PPAP Level 3 audits.</p>
+           <p><strong>Entry Playbook:</strong> Position green-power Indian foundries (ISO 14067 carbon footprint verified) for Tier-1 OEM RFQs.</p>`
+  },
+  FRA: {
+    title: '5. France · India as Exporter ($17.01m Direct / $40.22m Mirror)',
+    html: `<p><strong>Applied Tariff:</strong> 4.5% EU Common External Tariff (same as China; EU peers at 0%).</p>
+           <p><strong>Mandatory Standards:</strong> UN ECE R90, REACH, EU CBAM reporting, and French industrial ecodesign traceability.</p>
+           <p><strong>Entry Playbook:</strong> Over 57% of Indian-origin parts currently enter France via Rotterdam/Antwerp hubs—establish direct Le Havre port routing to capture distributor margin.</p>`
+  }
+};
+
+document.querySelectorAll('[data-country]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-country]').forEach(x => x.classList.toggle('primary', x === btn));
+    const p = accessProfiles[btn.dataset.country];
+    $('accessTitle').textContent = p.title;
+    $('accessBody').innerHTML = p.html;
+  };
+});
+$('accessBody').innerHTML = accessProfiles.USA.html;
+
+// Readiness checklist
+document.querySelectorAll('.ready').forEach(chk => {
+  chk.onchange = () => {
+    const all = [...document.querySelectorAll('.ready')];
+    const pct = Math.round((all.filter(x => x.checked).length / all.length) * 100);
+    $('readiness').textContent = pct + '%';
+    $('readyBar').style.width = pct + '%';
+  };
+});
+
+renderCharts();
+scoreMarkets();
+</script>
+</body>
+</html>
